@@ -168,7 +168,7 @@ brw-rw----. 1 root disk 8, 80 Oct 13 22:26 /dev/sdf
 -rw-------. 1 root root 2841897 Oct 13 22:29 /var/log/messages
 ```
 ```
-[root@server ~]# cat var/log/messages
+[root@server ~]# cat /var/log/messages
 ```
 
 ```
