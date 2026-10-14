@@ -2,7 +2,7 @@
 </p>
 <h1 align="center">Red Hat Enterprise Linux</h1>
 <p align="center">
-Capacitación elaborada para el Ministerio de Economía y Finanzas  <br>
+Capacitación elaborada para el Superintendencia Nacional De Migraciones - Migraciones  <br>
   <a href="https://www.opennova.pe/"><strong>OpenNova Training </strong></a>
   <br>
   <br>
