@@ -186,7 +186,7 @@ SyslogFacility AUTHPRIV
 Modificar como sigue:
 ```
 ...
- 39 #LoginGraceTime 2m
+ 39 LoginGraceTime 5m
  40 #PermitRootLogin prohibit-password
  41 #StrictModes yes
  42 #MaxAuthTries 6
