@@ -141,22 +141,21 @@ Solución:
 
 1. Identificar la ruta donde se encuentran los dispositivos asociados a los discos duros de la maquina virtual.
 ```
-[root@server ~]# ls -l /dev/sd*
-brw-rw----. 1 root disk 8,  0 Feb 19 12:11 /dev/sda
-brw-rw----. 1 root disk 8,  1 Feb 19 12:11 /dev/sda1
-brw-rw----. 1 root disk 8,  2 Feb 19 12:11 /dev/sda2
-brw-rw----. 1 root disk 8,  3 Feb 19 12:11 /dev/sda3
-brw-rw----. 1 root disk 8, 16 Feb 19 12:11 /dev/sdb
-brw-rw----. 1 root disk 8, 32 Feb 19 12:11 /dev/sdc
-brw-rw----. 1 root disk 8, 48 Feb 19 12:11 /dev/sdd
-brw-rw----. 1 root disk 8, 64 Feb 19 12:11 /dev/sde
-brw-rw----. 1 root disk 8, 80 Feb 19 12:11 /dev/sdf
+brw-rw----. 1 root disk 8,  0 Oct 13 22:26 /dev/sda
+brw-rw----. 1 root disk 8,  1 Oct 13 22:26 /dev/sda1
+brw-rw----. 1 root disk 8,  2 Oct 13 22:26 /dev/sda2
+brw-rw----. 1 root disk 8,  3 Oct 13 22:26 /dev/sda3
+brw-rw----. 1 root disk 8, 16 Oct 13 22:26 /dev/sdb
+brw-rw----. 1 root disk 8, 32 Oct 13 22:26 /dev/sdc
+brw-rw----. 1 root disk 8, 48 Oct 13 22:26 /dev/sdd
+brw-rw----. 1 root disk 8, 64 Oct 13 22:26 /dev/sde
+brw-rw----. 1 root disk 8, 80 Oct 13 22:26 /dev/sdf
 ```
 
 2. Identificar la ruta donde se encuentra el archivo de configuración del servicio SSH y examinarlo.
 ```
 [root@server ~]# ls -l  /etc/ssh/sshd_config
--rw-------. 1 root root 4269 Feb  6 14:03 /etc/ssh/sshd_config
+-rw-------. 1 root root 3674 Apr 13  2026 /etc/ssh/sshd_config
 ```
 ```
 [root@server ~]# cat /etc/ssh/sshd_config
@@ -165,7 +164,7 @@ brw-rw----. 1 root disk 8, 80 Feb 19 12:11 /dev/sdf
 3. Identificar la ruta donde se encuentran los archivos de log: messages y secure. Luego examinarlos.
 ```
 [root@server ~]# ls -l /var/log/messages
--rw-------. 1 root root 722571 Feb  6 14:04 /var/log/messages
+-rw-------. 1 root root 2841897 Oct 13 22:29 /var/log/messages
 ```
 ```
 [root@server ~]# cat var/log/messages
@@ -173,7 +172,7 @@ brw-rw----. 1 root disk 8, 80 Feb 19 12:11 /dev/sdf
 
 ```
 [root@server ~]# ls -l /var/log/secure
--rw-------. 1 root root 6546 Feb  6 13:51 /var/log/secure
+-rw-------. 1 root root 18093 Oct 13 22:27 /var/log/secure
 ```
 ```
 [root@server ~]# cat /var/log/secure
@@ -182,105 +181,118 @@ brw-rw----. 1 root disk 8, 80 Feb 19 12:11 /dev/sdf
 4. Identificar la ruta donde se encuentran los archivos de booteo: vmlinuz y initramfs.
 ```
 [root@server ~]# ls -l /boot/vmlinuz-*
--rwxr-xr-x. 1 root root 11649784 Feb 19 11:29 /boot/vmlinuz-0-rescue-a546eb06241948539f2fc8639d1d744a
--rwxr-xr-x. 1 root root 11649784 Sep 30 06:49 /boot/vmlinuz-5.14.0-162.6.1.el9_1.x86_64
+-rwxr-xr-x. 1 root root 15178544 Oct  7 18:53 /boot/vmlinuz-0-rescue-abc0c9a2dc254bb3b491ea2f8294792e
+-rwxr-xr-x. 1 root root 15178544 May  8 21:01 /boot/vmlinuz-5.14.0-687.5.3.el9_8.x86_64
 ```
 
 ```
 [root@server ~]# ls -l /boot/initramfs-*
--rw-------. 1 root root 76276451 Feb 19 11:30 /boot/initramfs-0-rescue-a546eb06241948539f2fc8639d1d744a.img
--rw-------. 1 root root 36400959 Feb 19 11:32 /boot/initramfs-5.14.0-162.6.1.el9_1.x86_64.img
--rw-------. 1 root root 35595264 Feb 19 11:34 /boot/initramfs-5.14.0-162.6.1.el9_1.x86_64kdump.img
+-rw-------. 1 root root 269770591 Oct  7 18:54 /boot/initramfs-0-rescue-abc0c9a2dc254bb3b491ea2f8294792e.img
+-rw-------. 1 root root  62840118 Oct  7 18:58 /boot/initramfs-5.14.0-687.5.3.el9_8.x86_64.img
+-rw-------. 1 root root  39127040 Oct  7 19:10 /boot/initramfs-5.14.0-687.5.3.el9_8.x86_64kdump.img
 ```
 5. Identificar la ruta donde se encuentran los archivos de configuraciones por defecto.
 ```
 [root@server ~]# ls -l /usr/lib
-total 40
-drwxr-xr-x.  2 root root     6 Aug 28 10:53 binfmt.d
-drwxr-xr-x.  4 root root    76 Feb  2 13:23 debug
-drwxr-xr-x.  4 root root   236 Feb  2 13:24 dracut
-drwxr-xr-x.  2 root root    33 Feb  2 13:24 environment.d
-drwxr-xr-x.  7 root root    81 Feb  2 13:23 firewalld
-drwxr-xr-x. 84 root root 12288 Feb  2 13:24 firmware
-dr-xr-xr-x.  2 root root     6 Apr 23  2020 games
-drwxr-xr-x.  3 root root    21 Feb  2 13:23 grub
-drwxr-xr-x.  6 root root    76 Feb  2 13:23 kbd
-drwxr-xr-x.  2 root root    56 Feb  2 13:24 kdump
-drwxr-xr-x.  3 root root    23 Aug 28 10:53 kernel
-drwxr-xr-x. 38 root root  4096 Feb  2 13:23 locale
-drwxr-xr-x.  2 root root    53 Feb  2 13:24 modprobe.d
-drwxr-xr-x.  3 root root    35 Feb  2 13:24 modules
-drwxr-xr-x.  2 root root    32 Feb  2 13:24 modules-load.d
-drwxr-xr-x.  6 root root    77 Feb  2 13:24 NetworkManager
--rw-r--r--.  1 root root   501 Sep 23 04:38 os-release
-drwxr-xr-x.  2 root root    50 Feb  2 13:24 polkit-1
-drwxr-xr-x.  3 root root    27 Aug 18 07:35 python3.6
-drwxr-xr-x.  5 root root  4096 Feb  2 13:23 rpm
-dr-xr-xr-x.  2 root root     6 Apr 23  2020 sse2
-drwxr-xr-x.  3 root root    24 Feb  2 13:23 swidtag
-drwxr-xr-x.  2 root root   145 Feb  2 13:24 sysctl.d
-drwxr-xr-x.  2 root root     6 Apr 23  2020 sysimage
-drwxr-xr-x. 16 root root  4096 Feb  2 13:34 systemd
-drwxr-xr-x.  2 root root    61 Feb  2 13:24 sysusers.d
-drwxr-xr-x.  2 root root  4096 Feb  2 13:34 tmpfiles.d
-drwxr-xr-x. 16 root root  4096 Feb  2 13:24 tuned
-drwxr-xr-x.  4 root root   246 Feb  2 13:24 udev
+total 76
+drwxr-xr-x.   3 root root    18 Oct  7 18:51 alsa
+drwxr-xr-x.   2 root root     6 Apr  2  2026 binfmt.d
+lrwxrwxrwx.   1 root root    10 Oct 31  2025 cpp -> ../bin/cpp
+drwxr-xr-x.   9 root root   109 Oct  7 18:50 cups
+drwxr-xr-x.   4 root root    76 Oct  7 18:48 debug
+drwxr-xr-x.   4 root root  4096 Oct  7 18:50 dracut
+drwxr-xr-x.   2 root root    33 Oct  7 18:48 environment.d
+drwxr-xr-x.   8 root root    97 Oct  7 18:48 firewalld
+drwxr-xr-x. 106 root root 24576 Oct  7 18:51 firmware
+drwxr-xr-x.   3 root root    19 Oct  7 18:48 fontconfig
+dr-xr-xr-x.   2 root root     6 Jun 25  2024 games
+drwxr-xr-x.   2 root root     6 Mar  9  2026 grub
+drwxr-xr-x.   6 root root    76 Oct  7 18:48 kbd
+drwxr-xr-x.   3 root root   100 Oct  7 18:50 kdump
+drwxr-xr-x.   3 root root    43 Oct  7 18:48 kernel
+drwxr-xr-x.  38 root root  4096 Oct  7 18:48 locale
+drwxr-xr-x.   2 root root    89 Oct  7 18:48 modprobe.d
+drwxr-xr-x.   4 root root    76 Oct  7 18:50 modules
+drwxr-xr-x.   2 root root   103 Oct  7 18:51 modules-load.d
+-rw-r--r--.   1 root root     0 Feb  7  2024 motd
+drwxr-xr-x.   2 root root     6 Feb  7  2024 motd.d
+drwxr-xr-x.   5 root root    69 Oct  7 18:48 mozilla
+drwxr-xr-x.   6 root root    77 Oct 27  2025 NetworkManager
+-rw-r--r--.   1 root root   617 Apr  7  2026 os-release
+drwxr-xr-x.   2 root root    55 Oct  7 18:50 ostree
+drwxr-xr-x.   2 root root    26 Oct  7 18:48 pam.d
+drwxr-xr-x.   2 root root    50 Oct  7 18:48 polkit-1
+drwxr-xr-x.   3 root root    27 Oct  7 18:50 python3.9
+drwxr-xr-x.   2 root root    60 Oct  7 18:51 realmd
+drwxr-xr-x.   6 root root  4096 Oct  7 18:50 rpm
+drwxr-xr-x.   3 root root    24 Oct  7 18:48 swidtag
+drwxr-xr-x.   2 root root   181 Oct  7 18:48 sysctl.d
+drwxr-xr-x.   2 root root     6 Jun 25  2024 sysimage
+drwxr-xr-x.  15 root root  4096 Oct  7 18:51 systemd
+drwxr-xr-x.   2 root root  4096 Oct  7 18:51 sysusers.d
+drwxr-xr-x.   2 root root  4096 Oct  7 18:51 tmpfiles.d
+drwxr-xr-x.  18 root root  4096 Oct  7 18:51 tuned
+drwxr-xr-x.   4 root root  4096 Oct  7 18:51 udev
 ```
 6. Listar la información correspondiente a la memoria ram instalada.
 ```
 [root@server ~]# cat /proc/meminfo
-MemTotal:        3742436 kB
-MemFree:         3280760 kB
-MemAvailable:    3264676 kB
-Buffers:            5348 kB
-Cached:           179884 kB
+MemTotal:        3742936 kB
+MemFree:         2126816 kB
+MemAvailable:    2522988 kB
+Buffers:            6408 kB
+Cached:           592480 kB
 SwapCached:            0 kB
-Active:           115804 kB
-Inactive:         147268 kB
-Active(anon):       2268 kB
-Inactive(anon):    87924 kB
-Active(file):     113536 kB
-Inactive(file):    59344 kB
+Active:          1085552 kB
+Inactive:         196604 kB
+Active(anon):     705516 kB
+Inactive(anon):        0 kB
+Active(file):     380036 kB
+Inactive(file):   196604 kB
 Unevictable:           0 kB
 Mlocked:               0 kB
 SwapTotal:       2097148 kB
 SwapFree:        2097148 kB
+Zswap:                 0 kB
+Zswapped:              0 kB
 Dirty:                 0 kB
 Writeback:             0 kB
-AnonPages:         77788 kB
-Mapped:            55320 kB
-Shmem:             12352 kB
-KReclaimable:      30052 kB
-Slab:              82460 kB
-SReclaimable:      30052 kB
-SUnreclaim:        52408 kB
-KernelStack:        3376 kB
-PageTables:         1740 kB
+AnonPages:        683320 kB
+Mapped:           282412 kB
+Shmem:             22248 kB
+KReclaimable:      46716 kB
+Slab:             124184 kB
+SReclaimable:      46716 kB
+SUnreclaim:        77468 kB
+KernelStack:        8736 kB
+PageTables:        16120 kB
+SecPageTables:         0 kB
 NFS_Unstable:          0 kB
 Bounce:                0 kB
 WritebackTmp:          0 kB
-CommitLimit:     3968364 kB
-Committed_AS:     283752 kB
+CommitLimit:     3968616 kB
+Committed_AS:    3829748 kB
 VmallocTotal:   34359738367 kB
-VmallocUsed:       25240 kB
+VmallocUsed:       30648 kB
 VmallocChunk:          0 kB
-Percpu:              484 kB
+Percpu:              628 kB
 HardwareCorrupted:     0 kB
-AnonHugePages:     24576 kB
+AnonHugePages:    317440 kB
 ShmemHugePages:        0 kB
 ShmemPmdMapped:        0 kB
 FileHugePages:         0 kB
 FilePmdMapped:         0 kB
 CmaTotal:              0 kB
 CmaFree:               0 kB
+Unaccepted:            0 kB
 HugePages_Total:       0
 HugePages_Free:        0
 HugePages_Rsvd:        0
 HugePages_Surp:        0
 Hugepagesize:       2048 kB
 Hugetlb:               0 kB
-DirectMap4k:      118172 kB
-DirectMap2M:     3026944 kB
+DirectMap4k:      112028 kB
+DirectMap2M:     3033088 kB
 DirectMap1G:     3145728 kB
 ```
 7. Listar la información correspondiente al procesador instalado.
@@ -305,8 +317,7 @@ fpu             : yes
 fpu_exception   : yes
 cpuid level     : 22
 wp              : yes
-flags           : fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 invpcid avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat pku ospke avx512_vnni md_clear flush_l1d arch_capabilities
-bugs            : spectre_v1 spectre_v2 spec_store_bypass swapgs itlb_multihit mmio_stale_data retbleed eibrs_pbrsb
+flags           : fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 invpcid avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat pku ospke avx512_vnni md_clear flush_l1d arch_capabilitiesbugs            : spectre_v1 spectre_v2 spec_store_bypass swapgs itlb_multihit mmio_stale_data retbleed eibrs_pbrsb gds bhi spectre_v2_user its
 bogomips        : 4799.99
 clflush size    : 64
 cache_alignment : 64
@@ -326,24 +337,25 @@ full
 10. Identificar la ruta donde se encuentran la documentación del servicio ssh.
 ```
 [root@server ~]# ls -l /usr/share/doc/openssh/
-total 448
--rw-r--r--. 1 root root 331065 Apr 17  2019 ChangeLog
--rw-r--r--. 1 root root   5493 Apr 17  2019 CREDITS
--rw-r--r--. 1 root root   9239 Apr 17  2019 INSTALL
--rw-r--r--. 1 root root   6333 Apr 17  2019 OVERVIEW
--rw-r--r--. 1 root root  18433 Apr 17  2019 PROTOCOL
--rw-r--r--. 1 root root    220 Apr 17  2019 PROTOCOL.agent
--rw-r--r--. 1 root root  12231 Apr 17  2019 PROTOCOL.certkeys
--rw-r--r--. 1 root root   4626 Apr 17  2019 PROTOCOL.chacha20poly1305
--rw-r--r--. 1 root root   1539 Apr 17  2019 PROTOCOL.key
--rw-r--r--. 1 root root   5254 Apr 17  2019 PROTOCOL.krl
--rw-r--r--. 1 root root   9079 Apr 17  2019 PROTOCOL.mux
--rw-r--r--. 1 root root   2451 Apr 17  2019 README
--rw-r--r--. 1 root root   1607 Apr 17  2019 README.dns
--rw-r--r--. 1 root root   4046 Apr 17  2019 README.platform
--rw-r--r--. 1 root root   2307 Apr 17  2019 README.privsep
--rw-r--r--. 1 root root   4890 Apr 17  2019 README.tun
--rw-r--r--. 1 root root   2600 Apr 17  2019 TODO
+total 428
+-rw-r--r--. 1 root root 289319 Sep 19  2024 ChangeLog
+-rw-r--r--. 1 root root   5494 Sep 19  2024 CREDITS
+-rw-r--r--. 1 root root   6333 Sep 19  2024 OVERVIEW
+-rw-r--r--. 1 root root  28502 Sep 19  2024 PROTOCOL
+-rw-r--r--. 1 root root   4380 Sep 19  2024 PROTOCOL.agent
+-rw-r--r--. 1 root root  13134 Sep 19  2024 PROTOCOL.certkeys
+-rw-r--r--. 1 root root   4631 Sep 19  2024 PROTOCOL.chacha20poly1305
+-rw-r--r--. 1 root root   1618 Sep 19  2024 PROTOCOL.key
+-rw-r--r--. 1 root root   7037 Sep 19  2024 PROTOCOL.krl
+-rw-r--r--. 1 root root   8997 Sep 19  2024 PROTOCOL.mux
+-rw-r--r--. 1 root root   3425 Sep 19  2024 PROTOCOL.sshsig
+-rw-r--r--. 1 root root  11080 Sep 19  2024 PROTOCOL.u2f
+-rw-r--r--. 1 root root   2134 Sep 19  2024 README
+-rw-r--r--. 1 root root   1615 Sep 19  2024 README.dns
+-rw-r--r--. 1 root root   4081 Sep 19  2024 README.platform
+-rw-r--r--. 1 root root   2216 Sep 19  2024 README.privsep
+-rw-r--r--. 1 root root   4890 Sep 19  2024 README.tun
+-rw-r--r--. 1 root root   2600 Sep 19  2024 TODO
 ```
 
 <p><br><a href="rhel">Volver al Indice</a></p>
