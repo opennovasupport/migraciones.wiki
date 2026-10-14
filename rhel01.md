@@ -141,6 +141,7 @@ Solución:
 
 1. Identificar la ruta donde se encuentran los dispositivos asociados a los discos duros de la maquina virtual.
 ```
+[root@server ~]# ls -l /dev/sd*
 brw-rw----. 1 root disk 8,  0 Oct 13 22:26 /dev/sda
 brw-rw----. 1 root disk 8,  1 Oct 13 22:26 /dev/sda1
 brw-rw----. 1 root disk 8,  2 Oct 13 22:26 /dev/sda2
