@@ -33,10 +33,9 @@ Manual de procedimientos de la capacitación en la plataforma Red Hat Enterprise
 <h3> Sesión 04
 <br><a href="rhel10">- Gestión de Servicios y Demonios
 <br><a href="rhel11">- Gestión de Redes</a>
-<br><a href="rhel12">- Gestión de SELinux</a>
 <h3> Sesión 05
+<br><a href="rhel12">- Gestión de SELinux</a>
 <br><a href="rhel13">- Gestion de Seguridad de Redes</a>
-<br><a href="rhel14">- Gestión del almacenamiento básico</a>
-
 <h3> Sesión 06
+<br><a href="rhel14">- Gestión del almacenamiento básico</a>
 <br><a href="rhel15">- Gestión de almacenamiento avanzado</a>
