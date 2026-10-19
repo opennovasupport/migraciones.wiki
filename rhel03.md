@@ -516,20 +516,20 @@ A continuación se indicaran los pasos necesario para la creación de repositori
 
 **2. Crear una carpeta en el sistema y montar la iso**
 ```
-[root@server ~]# mkdir /mnt/rhel91 ; mount -o loop /root/rhel91.iso /mnt/rhel91
+[root@server ~]# mkdir /mnt/rhel98 ; mount -o loop /root/rhel98.iso /mnt/rhel98
 ```
 **3. Configuración del repositorio local**
 ```
 [root@server ~]# cat /etc/yum.repos.d/rhel91.repo
-[rhel91-BaseOS]
-name=RHEL91 BaseOS Local Repository
-baseurl=file:///mnt/rhel91/BaseOS
+[rhel98-BaseOS]
+name=RHEL98 BaseOS Local Repository
+baseurl=file:///mnt/rhel98/BaseOS
 enabled=1
 gpgecheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
-[rhel91-AppStream]
+[rhel98-AppStream]
 name=RHEL91 AppStream Local Repository
-baseurl=file:///mnt/rhel91/AppStream
+baseurl=file:///mnt/rhel98/AppStream
 enabled=1
 gpgecheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
@@ -556,16 +556,16 @@ rhel91-BaseOS                                             RHEL91 BaseOS Local Re
 # Creando repositorios locales por red local (Demostrativo)
 **1. Configuración del repositorio local via ftp**
 ```
-[root@server ~]# cat /etc/yum.repos.d/rhel91.repo
-[rhel91-BaseOS]
-name=RHEL91 BaseOS Local Repository
-baseurl=ftp:///192.168.100.203/rhel91/BaseOS
+[root@server ~]# cat /etc/yum.repos.d/rhel98.repo
+[rhel98-BaseOS]
+name=RHEL98 BaseOS Local Repository
+baseurl=ftp:///192.168.100.203/rhel98/BaseOS
 enabled=1
 gpgecheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
-[rhel91-AppStream]
-name=RHEL91 AppStream Local Repository
-baseurl=ftp:///192.168.100.203/rhel91/AppStream
+[rhel98-AppStream]
+name=RHEL98 AppStream Local Repository
+baseurl=ftp:///192.168.100.203/rhel98/AppStream
 enabled=1
 gpgecheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
@@ -577,8 +577,8 @@ Updating Subscription Management repositories.
 Unable to read consumer identity
 This system is not registered to Red Hat Subscription Management. You can use subscription-manager to register.
 repo id                                                   repo name
-rhel91-AppStream                                          RHEL91 AppStream Local Repository
-rhel91-BaseOS                                             RHEL91 BaseOS Local Repository
+rhel91-AppStream                                          RHEL98 AppStream Local Repository
+rhel91-BaseOS                                             RHEL98 BaseOS Local Repository
 [root@server ~]# dnf list all
 ```
 **Instalar software para validar que el repositorio es funcional**
@@ -605,13 +605,13 @@ Solución:
 ```
 [rhel91-BaseOS]
 name=RHEL91 BaseOS Local Repository
-baseurl=ftp://192.168.100.203/rhel91/BaseOS
+baseurl=ftp://192.168.100.203/rhel98/BaseOS
 enabled=1
 gpgecheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 [rhel91-AppStream]
 name=RHEL91 AppStream Local Repository
-baseurl=ftp://192.168.100.203/rhel91/AppStream
+baseurl=ftp://192.168.100.203/rhel98/AppStream
 enabled=1
 gpgecheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
@@ -662,7 +662,7 @@ ID     | Command line             | Date and time    | Action(s)      | Altered
 
 9. Liste la información del kernel actual y haga una copia en /root/kernel_info.txt
 ```
-[root@server ~]# rpm -qi kernel-5.14.0-162.6.1.el9_1.x86_64 > /root/kernel_info.txt
+[root@server ~]# rpm -qi kernel-5.14.0-687.5.3.el9_8.x86_64 > /root/kernel_info.txt
 ```
 
 10. Liste la version y todos los archivos desplegados por el demonio systemd y haga una copia en /root/systemd_installed_files.txt
