@@ -11,7 +11,7 @@ Capacitación elaborada para el Superintendencia Nacional De Migraciones - Migra
 
 <h2>Alcance</h2>
 
-Manual de procedimientos de la capacitación en la plataforma Red Hat Enterprise Linux 9.1 - Introducción
+Manual de procedimientos de la capacitación en la plataforma Red Hat Enterprise Linux 9.8 - Introducción
 
 <h2>Tabla de contenidos</h2>
 <h3> Sesión 01
