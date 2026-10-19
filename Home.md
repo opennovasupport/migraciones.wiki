@@ -23,7 +23,7 @@
 | mrosales | 05 | 192.168.100.151 | 192.168.100.152 | 192.168.100.153 | 192.168.100.154 |
 | computo_aah | 06 | 192.168.100.161 | 192.168.100.162 | 192.168.100.163 | 192.168.100.164 |
 
-| Participante | Estacion | IP |
+| Participante | Estación | IP |
 | --- | --- | --- |
 | Rodriguez Palacios, Carlos Alberto | server1 | 192.168.110.101 |
 | Calero Carpio, Gladys Lizeth | server2 | 192.168.110.102 |
