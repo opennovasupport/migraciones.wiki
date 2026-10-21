@@ -280,7 +280,7 @@ Options:
 ```
 ```
 [root@server ~]# chage -l nova
-Last password change                                    : Feb 09, 2021
+Last password change                                    : Feb 09, 2026
 Password expires                                        : never
 Password inactive                                       : never
 Account expires                                         : never
@@ -289,12 +289,12 @@ Maximum number of days between password change          : 99999
 Number of days of warning before password expires       : 7
 ```
 ```
-[root@server ~]# chage -m 1 -M 30 -W 7 -I 10 -E 2021-12-31 nova
+[root@server ~]# chage -m 1 -M 30 -W 7 -I 10 -E 2026-12-31 nova
 [root@server ~]# chage -l nova
-Last password change                                    : Feb 09, 2021
-Password expires                                        : Mar 11, 2021
-Password inactive                                       : Mar 21, 2021
-Account expires                                         : Dec 31, 2021
+Last password change                                    : Feb 09, 2026
+Password expires                                        : Mar 11, 2026
+Password inactive                                       : Mar 21, 2026
+Account expires                                         : Dec 31, 2026
 Minimum number of days between password change          : 1
 Maximum number of days between password change          : 30
 Number of days of warning before password expires       : 7
@@ -395,7 +395,7 @@ Nota: El password para todos los usuarios deberá ser ``redhat`` y deberán cons
    - Cantidad Máxima de dias = 60
    - Periodo de alerta = 10
    - Periodo de inactividad = 7
-   - Expiración = 2023-12-31
+   - Expiración = 2026-12-31
 
 Solución:
 
@@ -453,38 +453,38 @@ Solución:
    - Cantidad Máxima de dias = 60
    - Periodo de alerta = 10
    - Periodo de inactividad = 7
-   - Expiración = 2023-12-31
+   - Expiración = 2026-12-31
 ```
-[root@server ~]# chage -m 2 -M 60 -W 10 -I 7 -E 2023-12-31 jonas
-[root@server ~]# chage -m 2 -M 60 -W 10 -I 7 -E 2023-12-31 martha
+[root@server ~]# chage -m 2 -M 60 -W 10 -I 7 -E 2026-12-31 jonas
+[root@server ~]# chage -m 2 -M 60 -W 10 -I 7 -E 2026-12-31 martha
 [root@server ~]# chage -m 2 -M 60 -W 10 -I 7 -E 2023-12-31 claudia
 ```
 ```
 [root@server ~]# chage -l jonas
-Last password change                                    : Jan 19, 2023
-Password expires                                        : Mar 20, 2023
-Password inactive                                       : Mar 27, 2023
-Account expires                                         : Dec 31, 2023
+Last password change                                    : Jan 19, 2026
+Password expires                                        : Mar 20, 2026
+Password inactive                                       : Mar 27, 2026
+Account expires                                         : Dec 31, 2026
 Minimum number of days between password change          : 2
 Maximum number of days between password change          : 60
 Number of days of warning before password expires       : 10
 ```
 ```
 [root@server ~]# chage -l martha
-Last password change                                    : Jan 19, 2023
-Password expires                                        : Mar 20, 2023
-Password inactive                                       : Mar 27, 2023
-Account expires                                         : Dec 31, 2023
+Last password change                                    : Jan 19, 2026
+Password expires                                        : Mar 20, 2026
+Password inactive                                       : Mar 27, 2026
+Account expires                                         : Dec 31, 2026
 Minimum number of days between password change          : 2
 Maximum number of days between password change          : 60
 Number of days of warning before password expires       : 10
 ```
 ```
 [root@server ~]# chage -l claudia
-Last password change                                    : Jan 19, 2023
-Password expires                                        : Mar 20, 2023
-Password inactive                                       : Mar 27, 2023
-Account expires                                         : Dec 31, 2023
+Last password change                                    : Jan 19, 2026
+Password expires                                        : Mar 20, 2026
+Password inactive                                       : Mar 27, 2026
+Account expires                                         : Dec 31, 2026
 Minimum number of days between password change          : 2
 Maximum number of days between password change          : 60
 Number of days of warning before password expires       : 10
