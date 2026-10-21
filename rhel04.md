@@ -87,7 +87,7 @@
 ```
 **Extraer archivo .tar.bz2**
 ```
-[root@server ~]# tar -jxvf etc.tar.gz
+[root@server ~]# tar -xvf etc.tar.gz
 ```
 
 **Ejemplos .tar.xz**
