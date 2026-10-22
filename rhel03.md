@@ -603,14 +603,14 @@ Solución:
 
 1. Configurar un repositorio local con la iso y/o url proporcionada. El nombre del repositorio deberá ser rhel91.repo y deberá contener las directivas de configuración para los repositorios BaseOS y AppStream.
 ```
-[rhel91-BaseOS]
-name=RHEL91 BaseOS Local Repository
+[rhel98-BaseOS]
+name=RHEL98 BaseOS Local Repository
 baseurl=ftp://192.168.100.203/rhel98/BaseOS
 enabled=1
 gpgecheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
-[rhel91-AppStream]
-name=RHEL91 AppStream Local Repository
+[rhel98-AppStream]
+name=RHEL98 AppStream Local Repository
 baseurl=ftp://192.168.100.203/rhel98/AppStream
 enabled=1
 gpgecheck=1
