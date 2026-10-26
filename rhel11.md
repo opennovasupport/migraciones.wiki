@@ -393,7 +393,7 @@ connection.read-only:                   no
 
 El comando **nmcli connection add**, se utiliza para realizar la configuración de red de una nueva interfaz.
 ```
-[root@server ~]# nmcli connection add con-name ens224 type ethernet ifname ens224 ipv4.method manual ipv4.addresses 192.168.102.17/24
+[root@server ~]# nmcli connection add con-name ens224 type ethernet ifname ens224 ipv4.method manual ipv4.addresses 192.168.112.11/24
 ```
 
 El comando **nmcli connection down**, se utiliza para bajar una conexión de red.
@@ -410,17 +410,17 @@ El comando **nmcli connection up**, se utiliza para levantar una conexión de re
 El comando nmcli connection show ens224 | grep ipv4.address, filtra la direccion ip configurada.
 ```
 [root@server ~]# nmcli connection show ens224 | grep ipv4.address
-ipv4.addresses:                         192.168.102.19/24
+ipv4.addresses:                         192.168.112.11/24
 ```
 
 Probamos la conectividad utilizando la interfaz configurada.
 ```
-[root@server ~]# ping -c 2 -I ens224 192.168.102.19
-PING 192.168.102.19 (192.168.102.19) from 192.168.102.19 ens224: 56(84) bytes of data.
-64 bytes from 192.168.102.19: icmp_seq=1 ttl=64 time=0.732 ms
-64 bytes from 192.168.102.19: icmp_seq=2 ttl=64 time=0.281 ms
+[root@server ~]# ping -c 2 -I ens224 192.168.112.1
+PING 192.168.112.1 (192.168.112.1) from 192.168.112.1 ens224: 56(84) bytes of data.
+64 bytes from 192.168.112.1: icmp_seq=1 ttl=64 time=0.732 ms
+64 bytes from 192.168.112.1: icmp_seq=2 ttl=64 time=0.281 ms
 
---- 192.168.102.19 ping statistics ---
+--- 192.168.112.1 ping statistics ---
 2 packets transmitted, 2 received, 0% packet loss, time 1021ms
 rtt min/avg/max/mdev = 0.281/0.506/0.732/0.225 ms
 ```
@@ -461,7 +461,7 @@ timestamp=1676352719
 [ethernet]
 
 [ipv4]
-address1=192.168.102.19/24
+address1=192.168.112.11/24
 method=manual
 
 [ipv6]
@@ -495,7 +495,7 @@ interface-name=ens256
 [ethernet]
 
 [ipv4]
-address1=192.168.103.17/24
+address1=192.168.113.11/24
 method=manual
 
 [ipv6]
@@ -529,12 +529,12 @@ ens256  68cdc11a-8e64-3404-af52-e0aae50928e2  ethernet  ens256
 
 Validar conectividad
 ```
-[root@server ~]# ping -c 2 -I ens256 192.168.103.19
-PING 192.168.103.19 (192.168.103.19) from 192.168.103.19 ens256: 56(84) bytes of data.
-64 bytes from 192.168.103.19: icmp_seq=1 ttl=64 time=0.678 ms
-64 bytes from 192.168.103.19: icmp_seq=2 ttl=64 time=0.444 ms
+[root@server ~]# ping -c 2 -I ens256 192.168.113.1
+PING 192.168.113.1 (192.168.113.1) from 192.168.113.1 ens256: 56(84) bytes of data.
+64 bytes from 192.168.113.1: icmp_seq=1 ttl=64 time=0.678 ms
+64 bytes from 192.168.113.1: icmp_seq=2 ttl=64 time=0.444 ms
 
---- 192.168.103.19 ping statistics ---
+--- 192.168.113.1 ping statistics ---
 2 packets transmitted, 2 received, 0% packet loss, time 1031ms
 rtt min/avg/max/mdev = 0.444/0.561/0.678/0.117 ms
 ```
