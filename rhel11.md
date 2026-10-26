@@ -106,12 +106,12 @@ default via 192.168.100.1 dev ens161 proto static metric 100
 
 El comando **ip addr add** permite configurar una dirección de red a un dispositivo especifico.
 ```
-[root@server ~]# ip addr add 192.168.101.17/24 dev ens192
+[root@server ~]# ip addr add 192.168.111.11/24 dev ens192
 ```
 
 El comando **ip addr del** permite quitar la dirección de red a un dispositivo especifico.
 ```
-[root@server ~]# ip addr del 192.168.101.17/24 dev ens192
+[root@server ~]# ip addr del 192.168.111.11/24 dev ens192
 ```
 
 El comando ip link set <interface> down, baja una interfaz especifica.
@@ -121,7 +121,7 @@ El comando ip link set <interface> down, baja una interfaz especifica.
 
 Si probamos hacer ping de una interfaz en estado down nos saldrá el mensaje de Network is unreachable
 ```
-[root@server ~]# ping -I ens192 192.168.101.19
+[root@server ~]# ping -I ens192 192.168.111.1
 ping: connect: Network is unreachable
 ```
 
@@ -132,12 +132,12 @@ El comando ip link set <interface> up, levanta una interfaz especifica.
 
 Si probamos hace ping nuevamente por la interfaz ens192 en este caso volvera a responder de manera satisfactoria.
 ```
-[root@server ~]# ping -c 4 -I ens192 192.168.101.19
-PING 192.168.101.19 (192.168.101.19) from 192.168.101.19 ens192: 56(84) bytes of data.
-64 bytes from 192.168.101.19: icmp_seq=1 ttl=64 time=0.380 ms
-64 bytes from 192.168.101.19: icmp_seq=2 ttl=64 time=0.387 ms
-64 bytes from 192.168.101.19: icmp_seq=3 ttl=64 time=0.399 ms
-64 bytes from 192.168.101.19: icmp_seq=4 ttl=64 time=0.415 ms
+[root@server ~]# ping -c 4 -I ens192 192.168.111.1
+PING 192.168.111.1 (192.168.111.1) from 192.168.111.1 ens192: 56(84) bytes of data.
+64 bytes from 192.168.111.1: icmp_seq=1 ttl=64 time=0.380 ms
+64 bytes from 192.168.111.1: icmp_seq=2 ttl=64 time=0.387 ms
+64 bytes from 192.168.111.1: icmp_seq=3 ttl=64 time=0.399 ms
+64 bytes from 192.168.111.1: icmp_seq=4 ttl=64 time=0.415 ms
 
 --- 192.168.101.19 ping statistics ---
 4 packets transmitted, 4 received, 0% packet loss, time 3092ms
@@ -160,11 +160,11 @@ rtt min/avg/max/mdev = 0.227/0.305/0.387/0.064 ms
 
 También podemos utilizar en el comando ping la opcion de -I (interface)
 ```
-[root@server ~]# ping -I ens192 192.168.101.19
-PING 192.168.101.19 (192.168.101.19) from 192.168.101.19 ens192: 56(84) bytes of data.
-64 bytes from 192.168.101.19: icmp_seq=1 ttl=64 time=0.417 ms
-64 bytes from 192.168.101.19: icmp_seq=2 ttl=64 time=0.398 ms
-64 bytes from 192.168.101.19: icmp_seq=3 ttl=64 time=0.400 ms
+[root@server ~]# ping -I ens192 192.168.111.1
+PING 192.168.111.1(192.168.111.1) from 192.168.111.1 ens192: 56(84) bytes of data.
+64 bytes from 192.168.111.1: icmp_seq=1 ttl=64 time=0.417 ms
+64 bytes from 192.168.111.1: icmp_seq=2 ttl=64 time=0.398 ms
+64 bytes from 192.168.111.1: icmp_seq=3 ttl=64 time=0.400 ms
 ^C
 --- 192.168.101.19 ping statistics ---
 3 packets transmitted, 3 received, 0% packet loss, time 2043ms
