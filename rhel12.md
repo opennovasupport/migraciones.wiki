@@ -971,9 +971,9 @@ Relabeled /webapp from unconfined_u:object_r:default_t:s0 to system_u:object_r:h
 Relabeled /webapp/index.html from unconfined_u:object_r:default_t:s0 to system_u:object_r:httpd_sys_content_t:s0
 ```
 
-Con el comando curl o via web intente acceder a https://192.168.100.1X/index.html donde X es el numero de su servidor que va del 1 al 5. Debe funcionar. 
+Con el comando curl o via web intente acceder a https://192.168.110.10X/index.html donde X es el numero de su servidor que va del 1 al 10. Debe funcionar. 
 ```
-[root@server ~]# curl -siw "\n" http://192.168.100.17/index.html
+[root@server ~]# curl -siw "\n" http://192.168.110.10X/index.html
 HTTP/1.1 200 OK
 Date: Thu, 16 Feb 2023 04:19:34 GMT
 Server: Apache/2.4.53 (Red Hat Enterprise Linux)
