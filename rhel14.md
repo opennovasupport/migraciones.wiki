@@ -1208,7 +1208,7 @@ Filename                                Type            Size            Used    
 Puede configurar prioridades al momento de asignar memoria swap al sistema, el nivel de prioridad se respeta de mayor a menor.
 
 
-# Controlando particiones Linux y Swap.
+# Laboratorio: Controlando particiones Linux y Swap.
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 1. Utilizando **fdisk** y **MBR** crear particiones en el disco **/dev/sdb** conforme a lo siguiente:
 * Crear la **particion primaria /dev/sdb1** con **1G** de espacio
